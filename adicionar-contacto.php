@@ -1,10 +1,5 @@
 <?php
-
-echo "<pre>";
-print_r(
-    $_POST
-);
-echo "</pre>";
+require "funcoes.php";
 
 // Recuper os dados
 $nome = $_POST["primeiro_nome"];
@@ -17,10 +12,14 @@ $categoria = $_POST["categoria"];
 $cidade = $_POST["cidade"];
 
 // Validar
-
-
 // Salvar os dados
-$caminhoFicheiro = "data/contactos.csv";
-$conteudo = "$nome;$apelido;$email;$telefone;$cargo;$empresa;$categoria;$cidade\n";
-
-file_put_contents($caminhoFicheiro, $conteudo, FILE_APPEND);
+salvarContacto(
+    $nome,
+    $apelido,
+    $email,
+    $telefone,
+    $cargo,
+    $empresa,
+    $categoria,
+    $cidade
+);
