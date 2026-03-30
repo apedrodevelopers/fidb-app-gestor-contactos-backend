@@ -10,8 +10,10 @@ function salvarContacto(
     string $categoria,
     string $cidade
 ): void {
+    $id = random_int(999, 999.999);
+
     $caminhoFicheiro = "data/contactos.csv";
-    $conteudo = "$nome;$apelido;$email;$telefone;$cargo;$empresa;$categoria;$cidade\n";
+    $conteudo = "$id;$nome;$apelido;$email;$telefone;$cargo;$empresa;$categoria;$cidade\n";
 
     file_put_contents($caminhoFicheiro, $conteudo, FILE_APPEND);
 }
