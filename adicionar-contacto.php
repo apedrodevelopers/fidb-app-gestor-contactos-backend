@@ -11,6 +11,8 @@ $empresa = $_POST["empresa"];
 $categoria = $_POST["categoria"];
 $cidade = $_POST["cidade"];
 
+$caminhoImagem = $_FILES["foto"]["tmp_name"];
+
 // Validar
 // Salvar os dados
 salvarContacto(
@@ -21,5 +23,6 @@ salvarContacto(
     $cargo,
     $empresa,
     $categoria,
-    $cidade
+    $cidade,
+    $caminhoImagem
 );
