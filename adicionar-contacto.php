@@ -14,6 +14,7 @@ $cidade = $_POST["cidade"];
 $caminhoImagem = $_FILES["foto"]["tmp_name"];
 
 // Validar
+
 // Salvar os dados
 salvarContacto(
     $nome,

@@ -15,8 +15,7 @@ function salvarContacto(
     $nomeImagem = "$id.jpg";
 
     $caminhoFicheiro = "data/contactos.csv";
-    $conteudo = "$id;$nome;$apelido;$email;$telefone;$cargo;$empresa;$categoria;$cidade;$nomeImagem\n";
-
+    $conteudo = "$id;$nome;$apelido;$email;$telefone;$cargo;$empresa;$categoria;$cidade;$nomeImagem" . PHP_EOL;
     file_put_contents($caminhoFicheiro, $conteudo, FILE_APPEND);
 
     $destinoImagens = "uploads/$nomeImagem";
@@ -30,3 +29,5 @@ function salvarImagem(
 ): void {
     move_uploaded_file($origemImagem, $destinoImagens);
 }
+
+
