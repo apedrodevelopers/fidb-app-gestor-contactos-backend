@@ -4,9 +4,9 @@ require "funcoes.php";
 // Ler os dados do banco
 $contactos = listarContactos();
 
-echo "<pre>";
-print_r($contactos);
-echo "</pre>";
+// echo "<pre>";
+// print_r($contactos);
+// echo "</pre>";
 
 ?>
 
@@ -93,9 +93,14 @@ echo "</pre>";
         </tr>
       </thead>
       <tbody>
+        
+      <?php
+         foreach($contactos as $indice => $contacto){
+      ?>
 
         <tr>
-          <td class="td-no">1</td>
+          <td class="td-no"> <?= $indice + 1 ?> </td>
+          <!-- <td class="td-no"> <?php echo $indice + 1 ?> </td> -->
           <td>
             <div class="name-cell">
               <div class="name-av">
@@ -106,15 +111,15 @@ echo "</pre>";
                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
                 <span class="av-initials" style="display:none;background:#111110;color:#C8F135;width:100%;height:100%;align-items:center;justify-content:center;">JT</span>
               </div>
-              <span class="name-text">Jorge Tamba</span>
+              <span class="name-text"> <?= $contacto["nome"] ?> </span>
             </div>
           </td>
-          <td>Técnico de TI</td>
-          <td>ENSA</td>
-          <td>Uíge</td>
-          <td>+244 999 999 999</td>
-          <td>tamba@gmail.com</td>
-          <td><span class="cat-badge cat-personal">Pessoal</span></td>
+          <td><?= $contacto["cargo"] ?></td>
+          <td><?= $contacto["empresa"] ?></td>
+          <td><?= $contacto["cidade"] ?></td>
+          <td><?= $contacto["telefone"] ?></td>
+          <td><?= $contacto["email"] ?></td>
+          <td><span class="cat-badge cat-personal"> <?= $contacto["categoria"] ?></span></td>
           <td>
             <div class="act-cell">
               <!-- PHP: href="editar.php?id=<?= $c['id'] ?>" -->
@@ -134,157 +139,10 @@ echo "</pre>";
           </td>
         </tr>
 
-
-        <tr>
-          <td class="td-no">2</td>
-          <td>
-            <div class="name-cell">
-              <div class="name-av">
-                <img
-                  src="https://ui-avatars.com/api/?name=Maria+Fernandes&background=1A4BFF&color=ffffff&size=72&font-size=0.38&bold=true"
-                  alt="Maria Fernandes"
-                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                <span class="av-initials" style="display:none;background:#1A4BFF;color:#fff;width:100%;height:100%;align-items:center;justify-content:center;">MF</span>
-              </div>
-              <span class="name-text">Maria Fernandes</span>
-            </div>
-          </td>
-          <td>Gestora de Projecto</td>
-          <td>Sonangol</td>
-          <td>Luanda</td>
-          <td>+244 923 456 789</td>
-          <td>maria.f@sonangol.ao</td>
-          <td><span class="cat-badge cat-work">Trabalho</span></td>
-          <td>
-            <div class="act-cell">
-              <!-- <a class="icon-btn" href="editar.php?id=2" title="Editar">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                </a> -->
-              <a class="icon-btn del" href="#modal-delete" title="Eliminar">
-                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <polyline points="3 6 5 6 21 6" />
-                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-                  <path d="M10 11v6" />
-                  <path d="M14 11v6" />
-                </svg>
-              </a>
-            </div>
-          </td>
-        </tr>
-
-
-        <tr>
-          <td class="td-no">3</td>
-          <td>
-            <div class="name-cell">
-              <div class="name-av">
-                <img
-                  src="https://ui-avatars.com/api/?name=Pedro+Costa&background=A0CC00&color=111110&size=72&font-size=0.38&bold=true"
-                  alt="Pedro Costa"
-                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                <span class="av-initials" style="display:none;background:#A0CC00;color:#111;width:100%;height:100%;align-items:center;justify-content:center;">PC</span>
-              </div>
-              <span class="name-text">Pedro Costa</span>
-            </div>
-          </td>
-          <td>Desenvolvedor Backend</td>
-          <td>AngoTech</td>
-          <td>Luanda</td>
-          <td>+244 912 111 222</td>
-          <td>pedro@angotech.ao</td>
-          <td><span class="cat-badge cat-work">Trabalho</span></td>
-          <td>
-            <div class="act-cell">
-              <!-- <a class="icon-btn" href="editar.php?id=3" title="Editar">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                </a> -->
-              <a class="icon-btn del" href="#modal-delete" title="Eliminar">
-                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <polyline points="3 6 5 6 21 6" />
-                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-                  <path d="M10 11v6" />
-                  <path d="M14 11v6" />
-                </svg>
-              </a>
-            </div>
-          </td>
-        </tr>
-
-
-        <tr>
-          <td class="td-no">4</td>
-          <td>
-            <div class="name-cell">
-              <div class="name-av">
-                <img
-                  src="https://ui-avatars.com/api/?name=Ana+Lopes&background=E03030&color=ffffff&size=72&font-size=0.38&bold=true"
-                  alt="Ana Lopes"
-                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                <span class="av-initials" style="display:none;background:#E03030;color:#fff;width:100%;height:100%;align-items:center;justify-content:center;">AL</span>
-              </div>
-              <span class="name-text">Ana Lopes</span>
-            </div>
-          </td>
-          <td>Directora Comercial</td>
-          <td>BFA Banco</td>
-          <td>Benguela</td>
-          <td>+244 933 222 111</td>
-          <td>ana.lopes@bfa.ao</td>
-          <td><span class="cat-badge cat-work">Trabalho</span></td>
-          <td>
-            <div class="act-cell">
-              <!-- <a class="icon-btn" href="editar.php?id=4" title="Editar">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                </a> -->
-              <a class="icon-btn del" href="#modal-delete" title="Eliminar">
-                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <polyline points="3 6 5 6 21 6" />
-                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-                  <path d="M10 11v6" />
-                  <path d="M14 11v6" />
-                </svg>
-              </a>
-            </div>
-          </td>
-        </tr>
-
-
-        <tr>
-          <td class="td-no">5</td>
-          <td>
-            <div class="name-cell">
-              <div class="name-av">
-                <img
-                  src="https://ui-avatars.com/api/?name=Carlos+Neto&background=555550&color=EFEFEA&size=72&font-size=0.38&bold=true"
-                  alt="Carlos Neto"
-                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-                <span class="av-initials" style="display:none;background:#555550;color:#EFEFEA;width:100%;height:100%;align-items:center;justify-content:center;">CN</span>
-              </div>
-              <span class="name-text">Carlos Neto</span>
-            </div>
-          </td>
-          <td>Engenheiro de Redes</td>
-          <td>—</td>
-          <td>Huambo</td>
-          <td>+244 944 888 777</td>
-          <td>carlos.neto@gmail.com</td>
-          <td><span class="cat-badge cat-personal">Pessoal</span></td>
-          <td>
-            <div class="act-cell">
-              <!-- <a class="icon-btn" href="editar.php?id=5" title="Editar">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                </a> -->
-              <a class="icon-btn del" href="#modal-delete" title="Eliminar">
-                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <polyline points="3 6 5 6 21 6" />
-                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-                  <path d="M10 11v6" />
-                  <path d="M14 11v6" />
-                </svg>
-              </a>
-            </div>
-          </td>
-        </tr>
+      <?php
+         }
+      ?>
+        
 
 
 
