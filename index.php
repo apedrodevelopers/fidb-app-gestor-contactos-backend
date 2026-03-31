@@ -1,19 +1,11 @@
 <?php
-$caminhoFicheiro = "data/contactos.csv";
-    $conteudo = file_get_contents($caminhoFicheiro);
+require "funcoes.php";
 
-    $contactos = explode("\n", $conteudo);
-
-    $arrayContactos = [];
-
-    foreach ($contactos as $contacto) {
-        if ($contacto !== "") {
-            $arrayContactos[] = explode(";", $contacto);
-        }
-    }
+// Ler os dados do banco
+$contactos = listarContactos();
 
 echo "<pre>";
-print_r($arrayContactos);
+print_r($contactos);
 echo "</pre>";
 
 ?>
