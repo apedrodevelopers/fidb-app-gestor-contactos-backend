@@ -27,3 +27,7 @@ salvarContacto(
     $cidade,
     $caminhoImagem
 );
+
+// Redirecionar o usuario na pagina inicial
+header("Location: /app-gestor-contactos");
+// header("Location: http://localhost/app-gestor-contactos/index.php");
