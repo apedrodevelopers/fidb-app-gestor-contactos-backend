@@ -4,12 +4,26 @@ require "funcoes.php";
 // Ler os dados do banco
 $contactos = listarContactos();
 
+// filtrar caso o parametro q seja definido
 if (isset($_GET["q"])) {
   $valorParaConsulta = $_GET["q"];
   
   $contactos = pesquisarContactos($valorParaConsulta);
 }
 
+// contar todos
+$total = count($contactos);
+$totalPessoal = 0;
+$totalTrabalho = 0;
+
+// contar total de contactos pessoal e de trabalho
+foreach ($contactos as $contacto) {
+  if ($contacto["categoria"] == "Pessoal") {
+    $totalPessoal++;
+  } else {
+    $totalTrabalho++;
+  }
+}
 ?>
 
 <!DOCTYPE html>
@@ -40,15 +54,15 @@ if (isset($_GET["q"])) {
     <div class="mast-right">
       <div class="mast-stats">
         <div class="mast-stat">
-          <div class="mast-stat-n">5</div>
+          <div class="mast-stat-n"><?= $total ?></div>
           <div class="mast-stat-l">Total</div>
         </div>
         <div class="mast-stat" style="margin-left:4px">
-          <div class="mast-stat-n" style="color:var(--lime)">3</div>
+          <div class="mast-stat-n" style="color:var(--lime)"><?= $totalTrabalho ?></div>
           <div class="mast-stat-l">Trabalho</div>
         </div>
         <div class="mast-stat" style="margin-left:4px">
-          <div class="mast-stat-n" style="color:#888">2</div>
+          <div class="mast-stat-n" style="color:#888"><?= $totalPessoal ?></div>
           <div class="mast-stat-l">Pessoal</div>
         </div>
       </div>

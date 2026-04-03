@@ -70,13 +70,17 @@ function listarContactos(): array
 function pesquisarContactos(string $valor): array
 {
     // 1. buscar todos
-    // 1. buscar todos registos
     $registosExistentes = listarContactos();
 
     // 2. filtrar por telefone, nome, email
     $registosFiltrados = [];
     foreach ($registosExistentes as $registo) {
-        if ($registo["nome"] == $valor || $registo["telefone"] == $valor || $registo["email"] == $valor) {
+        if (
+            $registo["nome"] == $valor 
+            || $registo["telefone"] == $valor 
+            || $registo["email"] == $valor
+            // outros filtros
+        ) {
             $registosFiltrados[] = $registo;
         }
     }
