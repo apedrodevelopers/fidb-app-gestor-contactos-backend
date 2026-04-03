@@ -31,3 +31,5 @@ salvarContacto(
 // Redirecionar o usuario na pagina inicial
 header("Location: /app-gestor-contactos");
 // header("Location: http://localhost/app-gestor-contactos/index.php");
+
+// http://localhost/app-gestor-contactos/uploads/477048.jpg

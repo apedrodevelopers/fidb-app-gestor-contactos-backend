@@ -106,7 +106,7 @@ $contactos = listarContactos();
                 <div class="name-av">
                   <!-- Foto de perfil via UI Avatars (serviço gratuito) -->
                   <img
-                    src="https://ui-avatars.com/api/?name=Jorge+Tamba&background=111110&color=C8F135&size=72&font-size=0.38&bold=true"
+                    src="uploads/<?= $contacto["foto"] ?>"
                     alt="Jorge Tamba"
                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
                   <span class="av-initials" style="display:none;background:#111110;color:#C8F135;width:100%;height:100%;align-items:center;justify-content:center;">JT</span>
