@@ -2,6 +2,8 @@
 
 ![Interface da aplicação](preview.png)
 
+## Nota: a versão melhorada deste projeto está no repositório **fidb-app-gestor-contactos** desta conta.
+
 ## 📖 Sobre o projeto
 
 Este repositório contém o **laboratório prático de Backend** da formação **Capacita CFTI — Formação Backend**.
